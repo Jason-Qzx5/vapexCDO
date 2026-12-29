@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VapeX Legal Information</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0B0B0D;
+      --bg-secondary: #141416;
+      --bg-tertiary: #1D1D22;
+      --text-primary: #E0E0E0;
+      --text-secondary: #A0A0A0;
+      --accent: #C6A96B;
+      --border: #2A2A2F;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    h1, h2, h3 {
+      color: var(--text-primary);
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .page-title {
+      color: var(--accent);
+      font-weight: 500;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .toc {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .toc li {
+      margin: 0.5rem 0;
+    }
+    .toc a {
+      color: var(--text-secondary);
+      transition: color 0.2s;
+    }
+    .toc a:hover {
+      color: var(--accent);
+    }
+    .section {
+      margin-bottom: 3rem;
+    }
+    p {
+      margin: 0 0 1.5rem;
+      color: var(--text-primary);
+    }
+    footer {
+      margin-top: 4rem;
+      padding: 2rem 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+    .footer-nav a {
+      margin: 0 1rem;
+      color: var(--text-secondary);
+    }
+    .footer-nav a:hover {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="page-title">Legal Information</h1>
+
+    <!-- Table of Contents -->
+    <nav aria-label="Legal Information Table of Contents">
+      <ul class="toc" id="toc">
+        <li><a href="#terms">Terms of Service</a></li>
+        <li><a href="#privacy">Privacy Policy</a></li>
+        <li><a href="#disclaimer">Disclaimer</a></li>
+        <li><a href="#ip">Intellectual Property</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Terms of Service -->
+    <section class="section" id="terms">
+      <h2>Terms of Service</h2>
+      <p>The terms outlined here are provided for informational purposes only and do not constitute legal advice. Users are encouraged to review the full terms applicable to their jurisdiction. All provisions are subject to change without prior notice.</p>
+    </section>
+
+    <!-- Privacy Policy -->
+    <section class="section" id="privacy">
+      <h2>Privacy Policy</h2>
+      <p>This privacy policy describes how personal information may be collected, used, and shared in connection with the services offered. It is intended for general guidance only and does not create any binding obligations. Specific data handling practices may vary by region and service.</p>
+    </section>
+
+    <!-- Disclaimer -->
+    <section class="section" id="disclaimer">
+      <h2>Disclaimer</h2>
+      <p>All information provided on this site is for general reference and is provided "as is" without warranties of any kind, either express or implied. No responsibility is assumed for errors or omissions. Users rely on the information at their own risk.</p>
+    </section>
+
+    <!-- Intellectual Property -->
+    <section class="section" id="ip">
+      <h2>Intellectual Property</h2>
+      <p>Brand names, logos, and associated marks are the property of their respective owners. Reference to third-party products or services does not imply endorsement or sponsorship. This section is for informational purposes and may be updated as needed.</p>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <h2>Contact</h2>
+      <p>For inquiries related to the matters discussed on this page, please use the contact channels available on the VapeX website. Response times and availability may vary.</p>
+    </section>
+  </div>
+
+  <footer>
+    <div class="footer-nav">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/careers">Careers</a>
+    </div>
+    <p>&copy; 2025 VapeX. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Simple table of contents anchor generation
+    document.addEventListener('DOMContentLoaded', () => {
+      const toc = document.getElementById('toc');
+      const sections = document.querySelectorAll('section[id]');
+      const tocItems = Array.from(toc.querySelectorAll('li'));
+
+      // Build visible TOC based on actual sections
+      toc.innerHTML = '';
+      sections.forEach(sec => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `#${sec.id}`;
+        a.textContent = sec.id.replace(/([A-Z])/g, ' $1').trim();
+        li.appendChild(a);
+        toc.appendChild(li);
+      });
+
+      // Highlight current section on scroll
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            tocItems.forEach(item => {
+              item.querySelector('a').classList.toggle('active', item.querySelector('a').getAttribute('href') === `#${id}`);
+            });
+          }
+        });
+      }, { rootMargin: '-200px 0px' });
+
+      sections.forEach(sec => observer.observe(sec));
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact – VapeX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-primary: #0B0B0D;
+      --bg-secondary: #141416;
+      --bg-tertiary: #1D1D22;
+      --text-primary: #F5F5F7;
+      --text-secondary: #A0A0A6;
+      --accent: #C6A96B;
+      --muted: #6E6E7A;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      margin: 0;
+      padding: 0;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    h1, h2, h3 {
+      color: var(--text-primary);
+    }
+
+    /* Header / intro */
+    .intro p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+
+    /* Messenger section */
+    .messenger-contact {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background-color: var(--bg-secondary);
+      border-radius: 8px;
+    }
+
+    .messenger-contact .title {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .messenger-contact .status {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .messenger-contact .btn {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.6rem 1.2rem;
+      background-color: var(--accent);
+      color: var(--bg-primary);
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .messenger-contact .btn:disabled,
+    .messenger-contact .btn:disabled:hover {
+      background-color: var(--muted);
+      color: var(--bg-primary);
+      cursor: not-allowed;
+    }
+
+    /* Placeholders */
+    .placeholder {
+      margin-top: 1rem;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background-color: var(--bg-tertiary);
+      margin: 2rem 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <h1>Contact VapeX</h1>
+
+    <section class="intro">
+      <p>Have a question about our products, partnerships, or anything else? Please fill out the form below or use the contact methods listed on this page. We strive to respond within 24‑48 hours.</p>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Messenger Contact -->
+    <section class="messenger-contact">
+      <div class="title">Messenger</div>
+      <div class="status">Unavailable – no Facebook Page URL is configured.</div>
+      <!-- Messenger button is hidden/disabled because the URL is null -->
+      <button class="btn" disabled>Open Messenger</button>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Business contact placeholders -->
+    <section>
+      <div class="title">Business Contact</div>
+      <div class="placeholder">Business email: <span>Not configured yet</span></div>
+      <div class="placeholder">Phone: <span>Not configured yet</span></div>
+      <div class="placeholder">Communication hours: <span>Not configured yet</span></div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- General inquiry form (no order redirection) -->
+    <section>
+      <h2>General Inquiry</h2>
+      <form action="#" method="POST">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required placeholder="Your name">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required placeholder="your@email.com">
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="4" placeholder="Tell us what's on your mind..." required></textarea>
+
+        <button type="submit" class="btn" style="background-color: var(--accent); color: var(--bg-primary); width: 100%; margin-top: 1rem;">Send Inquiry</button>
+      </form>
+    </section>
+
+  </div>
+
+</body>
+</html>
