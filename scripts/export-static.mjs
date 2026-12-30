@@ -36,6 +36,7 @@ for (const route of routes) {
 }
 
 await writeFile(path.join(outputDirectory, 'index.html'), productList);
+await cp('public/build', path.join(outputDirectory, 'build'), { recursive: true });
 await mkdir(path.join(outputDirectory, 'storage'), { recursive: true });
 await cp('storage/app/public/products', path.join(outputDirectory, 'storage/products'), { recursive: true });
 
