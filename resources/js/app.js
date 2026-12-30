@@ -43,13 +43,3 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
     document.querySelectorAll('.stock-set-form input[type="number"]').forEach((input) => {
         input.addEventListener('change', () => input.closest('form').submit());
     });
-
-    document.querySelectorAll('[data-product-name]').forEach((button) => {
-        button.addEventListener('click', () => {
-            const productName = button.dataset.productName;
-            const text = `Hello VapeX, I would like to inquire about this product: ${productName}`;
-            const url = new URL(button.href);
-            url.searchParams.set('text', text);
-            button.href = url.toString();
-        });
-    });

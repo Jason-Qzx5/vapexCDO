@@ -46,8 +46,8 @@
         </section>
         @if($product->description)<div class="notice">{{ $product->description }}</div>@endif
         <div class="notice">No performance, safety, certification, or regulatory claim is presented unless supported by applicable source documentation.</div>
-        <a class="button button-primary order-messenger-button" href="https://www.facebook.com/messages/t/" target="_blank" rel="noopener noreferrer" data-product-name="{{ $product->display_name }}">
-            Order via Messenger
+        <a class="button button-primary order-messenger-button" href="https://www.facebook.com/jasonquiritan/" target="_blank" rel="noopener noreferrer">
+            Order via Facebook
         </a>
         <a class="text-link detail-back-link" href="{{ route('products') }}">← Back to product information</a>
     </article>
