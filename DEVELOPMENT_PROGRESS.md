@@ -30,6 +30,7 @@
 - Admin stock quantity controls with add, minus, and typed value updates
 - Public product cards and detail pages display the current available stock
 - Product detail pages include editable six-point profile ratings and an editable recommendation note
+- Render Blueprint deployment configured with Docker, persistent SQLite data, and persistent uploaded images
 
 ## Unresolved Verification Items
 
