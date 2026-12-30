@@ -11,17 +11,17 @@ elif [ -d /var/www/html/storage/app/public ]; then
     rm -rf /var/www/html/storage/app/public
 fi
 ln -s /var/data/storage/app/public /var/www/html/storage/app/public
-chown -R www-data:www-data /var/data
+chown -R www-data:www-data /var/data /var/www/html/storage /var/www/html/bootstrap/cache
 
 cd /var/www/html
 
-php artisan config:clear
-php artisan view:clear
-php artisan migrate --force
-php artisan db:seed --force
-php artisan storage:link --force
-php artisan config:cache
-php artisan route:cache
-php artisan view:cache
+su -s /bin/sh www-data -c 'cd /var/www/html && php artisan config:clear'
+su -s /bin/sh www-data -c 'cd /var/www/html && php artisan view:clear'
+su -s /bin/sh www-data -c 'cd /var/www/html && php artisan migrate --force'
+su -s /bin/sh www-data -c 'cd /var/www/html && php artisan db:seed --force'
+su -s /bin/sh www-data -c 'cd /var/www/html && php artisan storage:link --force'
+su -s /bin/sh www-data -c 'cd /var/www/html && php artisan config:cache'
+su -s /bin/sh www-data -c 'cd /var/www/html && php artisan route:cache'
+su -s /bin/sh www-data -c 'cd /var/www/html && php artisan view:cache'
 
 exec apache2-foreground
