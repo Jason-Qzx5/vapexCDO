@@ -1,0 +1,104 @@
+name: Deploy static VapeX site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_sqlite, fileinfo
+          coverage: none
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies and build assets
+        run: |
+          composer install --no-interaction --prefer-dist --no-progress
+          npm ci
+          npm run build
+
+      - name: Prepare static product data
+        env:
+          APP_URL: https://Jason-Qzx5.github.io/vapexCDO
+          APP_ENV: production
+          APP_DEBUG: 'false'
+          DB_CONNECTION: sqlite
+          DB_DATABASE: database/database.sqlite
+          SESSION_DRIVER: file
+          CACHE_STORE: file
+          QUEUE_CONNECTION: sync
+          FILESYSTEM_DISK: public
+        run: |
+          cp .env.example .env
+          php artisan key:generate --force
+          mkdir -p database storage/app/public/products
+          touch database/database.sqlite
+          cp -R static-assets/products/. storage/app/public/products/
+          php artisan migrate --force
+          php artisan db:seed --force
+          php artisan storage:link --force
+
+      - name: Export static pages
+        env:
+          PAGES_BASE_URL: https://Jason-Qzx5.github.io/vapexCDO
+          APP_URL: https://Jason-Qzx5.github.io/vapexCDO
+          APP_ENV: production
+          APP_DEBUG: 'false'
+          DB_CONNECTION: sqlite
+          DB_DATABASE: database/database.sqlite
+          SESSION_DRIVER: file
+          CACHE_STORE: file
+          QUEUE_CONNECTION: sync
+          FILESYSTEM_DISK: public
+        run: |
+          php artisan serve --host=127.0.0.1 --port=8000 > /tmp/vapex-server.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8000/products > /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:8000/products > /dev/null
+          node scripts/export-static.mjs
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -11,6 +11,7 @@ elif [ -d /var/www/html/storage/app/public ]; then
     rm -rf /var/www/html/storage/app/public
 fi
 ln -s /var/data/storage/app/public /var/www/html/storage/app/public
+cp -n /var/www/html/static-assets/products/* /var/data/storage/app/public/products/
 chown -R www-data:www-data /var/data /var/www/html/storage /var/www/html/bootstrap/cache
 
 cd /var/www/html

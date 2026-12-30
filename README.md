@@ -1,8 +1,18 @@
 # VapeX
 
-VapeX is a Laravel 12 business and product information website with an admin area for managing product details, stock, profile ratings, and product images.
+VapeX is a Laravel 12 product-information website. GitHub Pages serves a generated static snapshot for free; the Laravel admin and database are available only when running locally or on a Laravel host.
 
-## Local development
+## Live static site
+
+After the GitHub Pages workflow completes:
+
+`https://Jason-Qzx5.github.io/vapexCDO/`
+
+The static site includes product details, product images, stock, and star profiles as they were when the workflow built. It does not include sign-in, product editing, live stock updates, or image uploads.
+
+To publish changed content, update the product seed data and push to `main`. GitHub Actions regenerates and deploys the static pages.
+
+## Local development and admin
 
 Requirements: PHP 8.3+, Composer, Node.js, and npm.
 
@@ -16,23 +26,11 @@ npm run build
 php artisan serve
 ```
 
-Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env` before running the seeder to create the local admin account.
+Set `ADMIN_EMAIL` and a strong `ADMIN_PASSWORD` in `.env` before seeding. The local admin is at `/admin/login`.
 
-## Deploy to Render
+## Full Laravel hosting
 
-This repository includes a Render Blueprint (`render.yaml`) and Docker runtime. In Render, choose **New → Blueprint**, connect this GitHub repository, and apply the Blueprint.
-
-Set the following environment values when prompted:
-
-- `APP_URL`: the Render service URL
-- `ADMIN_EMAIL`: the admin account email
-- `ADMIN_PASSWORD`: a strong, unique password stored only in Render
-
-The Blueprint uses a persistent disk for the SQLite database and uploaded product images. The service runs migrations and seeds the admin/products on startup.
-
-## Admin
-
-Sign in at `/admin/login`. Manage product names, images, publication, inventory, profile ratings, and recommendation text. Public product pages show published products and available stock.
+For an online admin with persistent database, stock updates, and image uploads, deploy with the included Render Blueprint (`render.yaml`) instead of GitHub Pages. Render deployment requires an authorized account and an appropriate plan.
 
 ## Testing
 
